@@ -1,27 +1,10 @@
 'use client';
-import React from 'react';
-import { qsList } from '../questions';
-import { useSearchParams } from 'next/navigation';
 
-const QuestionsAnswers = () => {
-	const searchParams = useSearchParams();
-	const qs = searchParams.get('qs');
+import LearnContent from '@/components/Learn/LearnContent';
+import Overview from '../Overview';
+import { questionsConfig } from '../config';
 
-	const matchedItem = qsList.find((list) => list?.param === qs);
-
-	if (!matchedItem) {
-		return <div>not-found</div>;
-	}
-
-	return (
-		<div key={matchedItem?.id}>
-			{typeof matchedItem.description === 'string' ? (
-				<div className='text-muted-foreground' dangerouslySetInnerHTML={{ __html: matchedItem.description }} />
-			) : (
-				React.createElement(matchedItem.description!)
-			)}
-		</div>
-	);
-};
+/** Shows the selected question (?qs=...) or the overview when nothing is selected. */
+const QuestionsAnswers = () => <LearnContent {...questionsConfig} overview={<Overview />} />;
 
 export default QuestionsAnswers;

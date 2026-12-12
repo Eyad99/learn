@@ -1,31 +1,58 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import Logo, { LogoMark } from './Logo';
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { signOut, useSession } from 'next-auth/react';
-import { Aperture, MenuIcon } from 'lucide-react';
-import { usePathname } from 'next/navigation';
+import { MenuIcon } from 'lucide-react';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 import { ModeToggle } from '@/components/mode-toggle';
 import { Button } from '@/components/ui/button';
 
-const navLinks = [
-	{ href: '/', label: 'Home' },
-	{ href: '/questions?qs=react', label: 'Questions' },
-	{ href: '/technologies', label: 'Technologies' },
-	{ href: '/english', label: 'English' },
+type NavItem = {
+	href: string;
+	label: string;
+	/** Decides whether the link is highlighted for the current URL. */
+	isActive: (pathname: string, qs: string | null) => boolean;
+};
+
+const isTrack = (qs: string | null) => ['node-', 'express-', 'mysql-'].some((prefix) => qs?.startsWith(prefix));
+
+const navLinks: NavItem[] = [
+	{ href: '/', label: 'Home', isActive: (p) => p === '/' },
+	{ href: '/questions', label: 'Questions', isActive: (p, qs) => p === '/questions' && !isTrack(qs) },
+	{ href: '/questions?qs=node-intro', label: 'Node.js', isActive: (p, qs) => p === '/questions' && !!qs?.startsWith('node-') },
+	{ href: '/questions?qs=express-intro', label: 'Express', isActive: (p, qs) => p === '/questions' && !!qs?.startsWith('express-') },
+	{ href: '/questions?qs=mysql-intro', label: 'MySQL', isActive: (p, qs) => p === '/questions' && !!qs?.startsWith('mysql-') },
+	{ href: '/technologies', label: 'Technologies', isActive: (p) => p.startsWith('/technologies') },
+	{ href: '/english', label: 'English', isActive: (p) => p.startsWith('/english') },
 ];
 
-function NavLink({ href, label }: { href: string; label: string }) {
+function NavLink({ href, label, isActive }: NavItem) {
 	const pathname = usePathname();
+	const qs = useSearchParams().get('qs');
+	const active = isActive(pathname, qs);
 	return (
 		<Link
 			href={href}
-			className={`transition-colors hover:text-foreground/80 ${pathname === href ? 'text-foreground' : 'text-foreground/60'}`}
+			aria-current={active ? 'page' : undefined}
+			className={`transition-colors hover:text-foreground/80 ${active ? 'font-medium text-foreground' : 'text-foreground/60'}`}
 			prefetch={false}
 		>
 			{label}
 		</Link>
+	);
+}
+
+/** useSearchParams needs a Suspense boundary so the rest of the page can still be prerendered. */
+function NavLinks() {
+	return (
+		<Suspense fallback={navLinks.map((link) => <span key={link.href} className='text-foreground/60'>{link.label}</span>)}>
+			{navLinks.map((link) => (
+				<NavLink key={link.href} {...link} />
+			))}
+		</Suspense>
 	);
 }
 
@@ -44,27 +71,29 @@ export default function Header() {
 					</Button>
 				</SheetTrigger>
 				<SheetContent side='left'>
+					<SheetTitle className='sr-only'>Navigation</SheetTitle>
 					<Link href='/' className='mr-6 flex items-center' prefetch={false}>
-						<Aperture />
-						<span className='sr-only'>Es logo</span>
+						<Logo />
 					</Link>
 
 					<nav className='grid gap-2 py-6'>
-						{navLinks.map((link) => (
-							<NavLink key={link.href} href={link.href} label={link.label} />
-						))}
+						<NavLinks />
 					</nav>
 				</SheetContent>
 			</Sheet>
 
+			{/* Small Screen Logo */}
+			<Link href='/' className='lg:hidden' aria-label='Home'>
+				<LogoMark />
+			</Link>
+
 			{/* Large Screen Navigation */}
 			<nav className='hidden lg:flex md:gap-6 items-center'>
 				<Link href='/' prefetch={true}>
-					<Image src='/logo.png' alt='logo' width={80} height={80} />
+					<Logo />
+					<span className='sr-only'>Home</span>
 				</Link>
-				{navLinks.map((link) => (
-					<NavLink key={link.href} href={link.href} label={link.label} />
-				))}
+				<NavLinks />
 			</nav>
 
 			{/* User Authentication & Mode Toggle */}

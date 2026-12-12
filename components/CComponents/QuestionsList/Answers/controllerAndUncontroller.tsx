@@ -80,7 +80,7 @@ export default function UncontrolledEditor() {
 		<div>
 			<h2>Uncontrolled Editor</h2>
 			<textarea ref={textRef} placeholder="اكتب هنا..." className="w-full h-40 border p-2" />
-			<button onClick={handleShowContent} className="mt-2 p-2 bg-blue-500 text-white rounded">
+			<button onClick={handleShowContent} className="mt-2 p-2 bg-blue-500 text-white rounded-sm">
 				عرض المحتوى
 			</button>
 		</div>

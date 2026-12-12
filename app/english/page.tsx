@@ -1,7 +1,11 @@
-import React from 'react';
+import type { Metadata } from 'next';
+import EnglishLearn from '@/components/English/EnglishLearn';
 
-const English = () => {
-	return <div>English</div>;
+export const metadata: Metadata = {
+	title: 'English from Scratch',
+	description: 'Learn English grammar and vocabulary step by step, explained in Arabic with examples and exercises.',
 };
 
-export default English;
+export default function English() {
+	return <EnglishLearn />;
+}

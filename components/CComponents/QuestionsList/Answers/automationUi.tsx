@@ -51,7 +51,7 @@ const AutomationUI = () => {
 					<section className='bg-yellow-50 p-4 rounded-lg'>
 						<h3 className='text-lg font-semibold text-yellow-800 mb-2'>أدوات شائعة لـ Automation UI</h3>
 						<div className='space-y-4'>
-							<div className='bg-white p-4 rounded-md shadow-sm'>
+							<div className='bg-white p-4 rounded-md shadow-xs'>
 								<h4 className='font-semibold text-gray-800 mb-2'>Cypress:</h4>
 								<ul className='list-disc list-inside text-gray-700 space-y-1'>
 									<li>أداة حديثة لاختبار تطبيقات الويب، تركز على تجربة المطور.</li>

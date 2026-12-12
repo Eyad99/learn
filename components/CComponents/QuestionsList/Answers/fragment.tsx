@@ -169,7 +169,7 @@ function MyComponent() {
 				<p className='text-muted-foreground text-rtl'>لنفترض أنك تريد عرض قائمة من العناصر:</p>
 				<CodeExample title='مثال قائمة مع Fragment:' code={listExample} />
 				<p className='text-muted-foreground text-rtl'>الناتج في DOM:</p>
-				<pre className='bg-gray-100 p-4 rounded text-rtl'>
+				<pre className='bg-gray-100 p-4 rounded-sm text-rtl'>
 					{`<li>عنصر 1</li>
 <li>عنصر 2</li>
 <li>عنصر 3</li>`}

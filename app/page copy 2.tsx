@@ -55,7 +55,7 @@
 // 	// 		event.preventDefault();
 // 	// 		handleSearch(event);
 // 	// 	}}
-// 	// 	className='bg-transparent text-white placeholder-neutral-500 outline-none w-full text-sm'
+// 	// 	className='bg-transparent text-white placeholder-neutral-500 outline-hidden w-full text-sm'
 // 	// />;
 
 // 	const [content, setContent] = useState('');

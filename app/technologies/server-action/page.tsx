@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { revalidateTag } from 'next/cache';
+import { updateTag } from 'next/cache';
 
 interface User {
 	id: string;
@@ -21,7 +21,8 @@ export default async function ServerAction() {
 			next: { tags: ['users'] },
 		});
 		const datae = await res.json();
-		revalidateTag('users');
+		// Next 16: updateTag expires the tag immediately (read-your-own-writes inside a Server Action)
+		updateTag('users');
 		// console.log('resresresres', datae);
 	}
 

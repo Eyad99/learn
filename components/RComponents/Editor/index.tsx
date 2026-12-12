@@ -38,7 +38,7 @@ const Editor = memo(({ value, onChange, isControlled }: EditorProps) => {
 				placeholder='اكتب هنا...'
 			/>
 			{!isControlled && (
-				<button onClick={handleShowContent} className='mt-2 p-2 bg-blue-500 text-white rounded'>
+				<button onClick={handleShowContent} className='mt-2 p-2 bg-blue-500 text-white rounded-sm'>
 					عرض المحتوى
 				</button>
 			)}
