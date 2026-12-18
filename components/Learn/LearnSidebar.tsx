@@ -59,10 +59,10 @@ export default function LearnSidebar({ groups: allGroups, onNavigate, searchPlac
 	const resultsCount = groups.reduce((sum, g) => sum + g.items.length, 0);
 
 	return (
-		<nav aria-label={config.rootLabel} className='flex h-full min-h-0 flex-col'>
+		<nav aria-label={config.rootLabel} dir={config.dir} className='flex h-full min-h-0 flex-col'>
 			<div className='border-b p-3'>
 				<div className='relative'>
-					<Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground' />
+					<Search className='pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground' />
 					<input
 						ref={searchRef}
 						value={query}
@@ -70,19 +70,19 @@ export default function LearnSidebar({ groups: allGroups, onNavigate, searchPlac
 						onKeyDown={(e) => e.key === 'Escape' && setQuery('')}
 						placeholder={searchPlaceholder}
 						aria-label={searchPlaceholder}
-						className='h-9 w-full rounded-md border bg-background pl-9 pr-9 text-sm outline-hidden transition-shadow placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring/30'
+						className='h-9 w-full rounded-md border bg-background ps-9 pe-9 text-sm outline-hidden transition-shadow placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring/30'
 					/>
 					{query ? (
 						<button
 							type='button'
 							onClick={() => setQuery('')}
-							className='absolute right-2 top-1/2 -translate-y-1/2 rounded-sm p-0.5 text-muted-foreground hover:text-foreground'
+							className='absolute end-2 top-1/2 -translate-y-1/2 rounded-sm p-0.5 text-muted-foreground hover:text-foreground'
 							aria-label='Clear search'
 						>
 							<X className='h-4 w-4' />
 						</button>
 					) : (
-						<kbd className='pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-sm border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground'>
+						<kbd className='pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2 rounded-sm border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground'>
 							/
 						</kbd>
 					)}
@@ -94,7 +94,7 @@ export default function LearnSidebar({ groups: allGroups, onNavigate, searchPlac
 				)}
 			</div>
 
-			<ScrollArea className='min-h-0 flex-1'>
+			<ScrollArea dir={config.dir} className='min-h-0 flex-1'>
 				<div className='flex flex-col gap-1 p-2'>
 					{groups.length === 0 && (
 						<p className='px-3 py-8 text-center text-sm text-muted-foreground'>Nothing matches “{query}”.</p>
@@ -110,7 +110,7 @@ export default function LearnSidebar({ groups: allGroups, onNavigate, searchPlac
 									type='button'
 									onClick={() => setOpenGroups((prev) => ({ ...prev, [category.id]: !isOpen }))}
 									aria-expanded={isOpen}
-									className='group flex w-full items-center gap-2.5 rounded-md px-2 py-2 text-left text-sm font-semibold transition-colors hover:bg-accent'
+									className='group flex w-full items-center gap-2.5 rounded-md px-2 py-2 text-start text-sm font-semibold transition-colors hover:bg-accent'
 								>
 									<span className={cn('flex h-6 w-6 shrink-0 items-center justify-center rounded-md', category.accent)}>
 										<Icon className='h-3.5 w-3.5' />
@@ -123,12 +123,12 @@ export default function LearnSidebar({ groups: allGroups, onNavigate, searchPlac
 									)}
 									<span className='text-xs font-normal tabular-nums text-muted-foreground'>{items.length}</span>
 									<ChevronDown
-										className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', !isOpen && '-rotate-90')}
+										className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', !isOpen && '-rotate-90 rtl:rotate-90')}
 									/>
 								</button>
 
 								{isOpen && (
-									<ul className='mb-2 ml-4.75 mt-0.5 flex flex-col border-l'>
+									<ul className='mb-2 ms-4.75 mt-0.5 flex list-none flex-col border-s'>
 										{items.map((q, i) => {
 											const isActive = q.param === activeParam;
 											return (
@@ -139,13 +139,13 @@ export default function LearnSidebar({ groups: allGroups, onNavigate, searchPlac
 														onClick={onNavigate}
 														aria-current={isActive ? 'page' : undefined}
 														className={cn(
-															'-ml-px flex gap-2 border-l-2 py-1.5 pl-3 pr-2 text-[13px] leading-snug transition-colors',
+															'-ms-px flex gap-2 border-s-2 py-1.5 ps-3 pe-2 text-[13px] leading-snug transition-colors',
 															isActive
 																? 'border-primary bg-accent font-medium text-foreground'
 																: 'border-transparent text-muted-foreground hover:border-muted-foreground/40 hover:text-foreground',
 														)}
 													>
-														{category.isTrack && (
+														{category.isTrack && config.numbered !== false && (
 															<span className='w-5 shrink-0 font-mono text-[11px] tabular-nums opacity-60'>
 																{String(i + 1).padStart(2, '0')}
 															</span>

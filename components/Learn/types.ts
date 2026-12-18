@@ -41,4 +41,10 @@ export interface LearnConfig {
 	/** Noun used for items of non-track groups, e.g. "Question" */
 	itemNoun?: string;
 	searchPlaceholder?: string;
+	/** Text direction of the sidebar ("rtl" for Arabic sections). Defaults to the page direction. */
+	dir?: 'ltr' | 'rtl';
+	/** Show the item position (01, 02… in the sidebar, "Lesson x of y" above the content). Defaults to true. */
+	numbered?: boolean;
+	/** Texts of the previous / next links (defaults to English). */
+	labels?: { previous: string; next: string };
 }

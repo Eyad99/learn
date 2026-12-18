@@ -27,6 +27,7 @@ const navLinks: NavItem[] = [
 	{ href: '/questions?qs=mysql-intro', label: 'MySQL', isActive: (p, qs) => p === '/questions' && !!qs?.startsWith('mysql-') },
 	{ href: '/technologies', label: 'Technologies', isActive: (p) => p.startsWith('/technologies') },
 	{ href: '/english', label: 'English', isActive: (p) => p.startsWith('/english') },
+	{ href: '/quran', label: 'القرآن', isActive: (p) => p.startsWith('/quran') },
 ];
 
 function NavLink({ href, label, isActive }: NavItem) {

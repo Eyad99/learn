@@ -8,20 +8,20 @@ import { cn } from '@/lib/utils';
 import { buildHref, getItemContext } from './navigation';
 import type { LearnConfig, LearnItem } from './types';
 
-function PagerCard({ item, href, direction }: { item: LearnItem; href: string; direction: 'prev' | 'next' }) {
+function PagerCard({ item, href, direction, label }: { item: LearnItem; href: string; direction: 'prev' | 'next'; label: string }) {
 	const isNext = direction === 'next';
 	return (
 		<Link
 			href={href}
 			className={cn(
 				'group flex flex-1 flex-col gap-1 rounded-xl border bg-card p-4 transition-colors hover:bg-accent/60',
-				isNext ? 'items-end text-right' : 'items-start text-left',
+				isNext ? 'items-end text-end' : 'items-start text-start',
 			)}
 		>
 			<span className='flex items-center gap-1 text-xs text-muted-foreground'>
-				{!isNext && <ArrowLeft className='h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5' />}
-				{isNext ? 'Next' : 'Previous'}
-				{isNext && <ArrowRight className='h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5' />}
+				{!isNext && <ArrowLeft className='h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5 rtl:rotate-180' />}
+				{label}
+				{isNext && <ArrowRight className='h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 rtl:rotate-180' />}
 			</span>
 			<span className='line-clamp-1 text-sm font-medium'>{item.title}</span>
 		</Link>
@@ -33,7 +33,13 @@ interface LearnContentProps extends LearnConfig {
 	overview: React.ReactNode;
 }
 
-export default function LearnContent({ groups, overview, itemNoun = 'Question', ...config }: LearnContentProps) {
+export default function LearnContent({
+	groups,
+	overview,
+	itemNoun = 'Question',
+	labels = { previous: 'Previous', next: 'Next' },
+	...config
+}: LearnContentProps) {
 	const router = useRouter();
 	const searchParams = useSearchParams();
 	const param = searchParams?.get(config.paramKey) ?? null;
@@ -96,9 +102,11 @@ export default function LearnContent({ groups, overview, itemNoun = 'Question', 
 						<Icon className='h-3 w-3' />
 					</span>
 					<span className='truncate font-medium'>{category.label}</span>
-					<span className='hidden shrink-0 text-muted-foreground sm:inline'>
-						· {category.isTrack ? 'Lesson' : itemNoun} {positionInGroup} of {total}
-					</span>
+					{config.numbered !== false && (
+						<span className='hidden shrink-0 text-muted-foreground sm:inline'>
+							· {category.isTrack ? 'Lesson' : itemNoun} {positionInGroup} of {total}
+						</span>
+					)}
 				</div>
 
 				<div className='flex shrink-0 items-center gap-1'>
@@ -144,9 +152,9 @@ export default function LearnContent({ groups, overview, itemNoun = 'Question', 
 			</article>
 
 			{/* Pager */}
-			<div className='flex flex-col gap-3 sm:flex-row'>
-				{prev ? <PagerCard item={prev} href={href(prev.param)} direction='prev' /> : <div className='flex-1' />}
-				{next ? <PagerCard item={next} href={href(next.param)} direction='next' /> : <div className='flex-1' />}
+			<div dir={config.dir} className='flex flex-col gap-3 sm:flex-row'>
+				{prev ? <PagerCard item={prev} href={href(prev.param)} direction='prev' label={labels.previous} /> : <div className='flex-1' />}
+				{next ? <PagerCard item={next} href={href(next.param)} direction='next' label={labels.next} /> : <div className='flex-1' />}
 			</div>
 			<p className='hidden text-center text-xs text-muted-foreground lg:block'>
 				Tip: use <kbd className='rounded-sm border bg-muted px-1 font-mono'>←</kbd>{' '}
